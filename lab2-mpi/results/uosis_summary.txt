@@ -1,0 +1,7 @@
+Distinct solutions across all runs: {'0 20 26 (27.3072 procentai rinkos)'}
+procs | matrix s | search s | total s | S_matrix | S_search | S_total | E_total
+    1 |    3.619 |   13.471 |  17.090 |    1.000 |    1.000 |   1.000 |   1.000
+    2 |    1.884 |    7.135 |   9.016 |    1.920 |    1.888 |   1.895 |   0.948
+    4 |    1.204 |    3.753 |   4.962 |    3.005 |    3.590 |   3.444 |   0.861
+    8 |    0.605 |    2.571 |   3.293 |    5.978 |    5.240 |   5.190 |   0.649
+saved uosis_chart.png
