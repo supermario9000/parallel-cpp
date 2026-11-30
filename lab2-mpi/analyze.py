@@ -1,8 +1,8 @@
 # Usage: python3 analyze.py results.csv <prefix>
-# Takes the median of repeats, computes speedups and efficiency, draws the chart.
+# Takes the mean of repeats (and standard deviation), computes speedups and efficiency, draws the chart.
 import csv
 import sys
-from statistics import median
+from statistics import mean, stdev
 
 import matplotlib
 matplotlib.use("Agg")
@@ -13,11 +13,24 @@ rows = list(csv.DictReader(open(path)))
 procs = sorted({int(r["procs"]) for r in rows})
 
 
-def med(p, col):
-    return median(float(r[col]) for r in rows if int(r["procs"]) == p)
+def vals(p, col):
+    return [float(r[col]) for r in rows if int(r["procs"]) == p]
+
+
+def med(p, col):  # vidurkis
+    return mean(vals(p, col))
+
+
+def sd(p, col):
+    v = vals(p, col)
+    return stdev(v) if len(v) > 1 else 0.0
 
 
 print(f"Distinct solutions across all runs: {({r['solution'] for r in rows})}")
+print("runs per config:", {p: len(vals(p, "total")) for p in procs})
+print("procs | matrix s (sd) | search s (sd) | total s (sd)")
+for p in procs:
+    print(f"{p:5d} | {med(p,'matrix'):.3f} ({sd(p,'matrix'):.3f}) | {med(p,'search'):.3f} ({sd(p,'search'):.3f}) | {med(p,'total'):.3f} ({sd(p,'total'):.3f})")
 print("procs | matrix s | search s | total s | S_matrix | S_search | S_total | E_total")
 sp = {c: [] for c in ("matrix", "search", "total")}
 for p in procs:
